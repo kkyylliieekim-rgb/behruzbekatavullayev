@@ -1,0 +1,95 @@
+:root {
+  --primary: #ff4d4d;
+  --bg: #0b131a;
+  --text: #ffffff;
+  --card: rgba(255, 255, 255, 0.05);
+}
+
+.theme-checkbox:checked ~ .main-wrapper {
+  --bg: #f8f9fa;
+  --text: #1a1a1a;
+  --card: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+body { background: var(--bg); color: var(--text); scroll-behavior: smooth; overflow-x: hidden; }
+
+/* Header */
+header { position: fixed; width: 100%; top: 0; z-index: 1000; background: rgba(0,0,0,0.85); padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.header-container { max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+.logo { font-size: 24px; font-weight: bold; }
+.logo span { color: var(--primary); }
+nav ul { display: flex; list-style: none; }
+nav ul li a { color: white; text-decoration: none; margin-left: 20px; font-size: 15px; font-weight: 500; transition: 0.3s; }
+nav ul li a:hover { color: var(--primary); }
+
+/* Hero */
+.hero { height: 90vh; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1600'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; }
+.hero h1 { font-size: 4rem; line-height: 1.2; }
+.hero span { color: var(--primary); }
+.btn { padding: 15px 40px; background: var(--primary); color: white; text-decoration: none; border-radius: 30px; font-weight: bold; margin-top: 25px; display: inline-block; transition: 0.3s; }
+.btn:hover { transform: scale(1.05); box-shadow: 0 0 20px var(--primary); }
+
+/* History Section */
+.history-section { padding: 100px 20px; max-width: 1200px; margin: auto; }
+.history-container { display: flex; align-items: center; gap: 60px; flex-wrap: wrap; }
+.history-text { flex: 1.2; min-width: 350px; }
+.history-text h2 { font-size: 2.5rem; margin-bottom: 25px; }
+.history-text p { font-size: 1.1rem; line-height: 1.8; opacity: 0.8; margin-bottom: 20px; }
+.history-image { flex: 1; min-width: 350px; }
+.history-image img { width: 100%; border-radius: 30px; border-left: 10px solid var(--primary); }
+
+/* Cars Detail Section */
+.cars-detail { padding: 100px 20px; max-width: 1200px; margin: auto; text-align: center; }
+.section-title { font-size: 2.5rem; margin-bottom: 50px; }
+.section-title span { color: var(--primary); }
+.cars-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+.car-info-card { background: var(--card); border-radius: 25px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); text-align: left; transition: 0.3s; }
+.car-info-card:hover { transform: translateY(-10px); }
+.car-info-card img { width: 100%; height: 200px; object-fit: cover; }
+.car-specs { padding: 25px; }
+.car-specs h3 { margin-bottom: 15px; font-size: 1.4rem; color: var(--primary); }
+.specs-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+.specs-list span { font-size: 0.85rem; background: rgba(255,255,255,0.05); padding: 5px 10px; border-radius: 5px; }
+.rent-small-btn { display: inline-block; padding: 10px 20px; background: var(--primary); color: white; text-decoration: none; border-radius: 8px; font-weight: bold; }
+
+/* Stats Section (CSS counter) */
+@property --num { syntax: "<integer>"; initial-value: 0; inherits: false; }
+.stats { padding: 80px 20px; background: var(--primary); color: white; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); max-width: 1100px; margin: auto; text-align: center; }
+.counter::after { content: counter(count); font-size: 3rem; font-weight: bold; }
+.car-count { animation: c1 3s forwards; counter-reset: count var(--num); }
+@keyframes c1 { to { --num: 150; } }
+.client-count { animation: c2 3s forwards; counter-reset: count var(--num); }
+@keyframes c2 { to { --num: 5000; } }
+.exp-count { animation: c3 3s forwards; counter-reset: count var(--num); }
+@keyframes c3 { to { --num: 12; } }
+
+/* Pricing */
+.pricing { padding: 100px 20px; max-width: 1200px; margin: auto; text-align: center; }
+.pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 50px; }
+.price-card { background: var(--card); padding: 40px; border-radius: 20px; position: relative; border: 1px solid rgba(255,255,255,0.05); }
+.price-card.featured { border: 2px solid var(--primary); }
+.p-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--primary); color: white; padding: 5px 15px; border-radius: 10px; font-size: 12px; }
+.cost { font-size: 2rem; color: var(--primary); font-weight: bold; margin: 20px 0; }
+.cost span { font-size: 0.9rem; color: #888; }
+.price-card ul { list-style: none; text-align: left; margin-bottom: 30px; opacity: 0.8; }
+.price-card li { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.price-btn { display: block; padding: 15px; border: 1px solid var(--primary); text-decoration: none; color: var(--text); border-radius: 10px; font-weight: bold; }
+
+/* Contact Section */
+.contact-section { padding: 100px 20px; background: rgba(0,0,0,0.1); }
+.contact-container { max-width: 1200px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+.contact-info h2 { font-size: 2.5rem; margin-bottom: 25px; }
+.info-box p { margin: 15px 0; font-size: 1.1rem; }
+.contact-form { background: var(--card); padding: 40px; border-radius: 25px; }
+.contact-form input, .contact-form textarea { width: 100%; padding: 15px; margin-bottom: 15px; border-radius: 10px; border: none; background: rgba(255,255,255,0.05); color: var(--text); outline: none; }
+.submit-btn { width: 100%; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 1rem; }
+
+/* Responsive */
+.theme-checkbox { display: none; }
+footer { text-align: center; padding: 50px; opacity: 0.5; }
+
+@media (max-width: 768px) {
+  .hero h1 { font-size: 2.5rem; }
+  .contact-container
